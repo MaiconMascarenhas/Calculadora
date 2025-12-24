@@ -1,0 +1,108 @@
+/* aqui coloquei um reset básico e fontes */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0b0f1a;
+}
+
+/* aqui coloquei o container principal */
+.app {
+  width: 100%;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+}
+
+/* aqui coloquei o “corpo” da calculadora */
+.calc {
+  width: min(380px, 92vw);
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+}
+
+/* aqui estilizei o visor */
+.display {
+  background: #0f172a;
+  border-radius: 18px;
+  padding: 14px 16px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.display__prev {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  min-height: 18px;
+  text-align: right;
+}
+
+.display__current {
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 700;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* aqui organizei os botões em grade */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* aqui estilizei o botão padrão */
+.btn {
+  border: none;
+  border-radius: 16px;
+  padding: 16px 14px;
+  font-size: 18px;
+  font-weight: 650;
+  cursor: pointer;
+  background: #1f2937;
+  color: white;
+  transition: transform 0.05s ease, filter 0.15s ease;
+}
+
+.btn:active { transform: scale(0.98); }
+.btn:hover { filter: brightness(1.08); }
+
+/* aqui diferenciei ações “suaves” (AC, backspace, %) */
+.btn--soft {
+  background: #334155;
+}
+
+/* aqui diferenciei operadores */
+.btn--op {
+  background: #2563eb;
+}
+
+/* aqui deixei o "=" com destaque */
+.btn--equal {
+  background: #22c55e;
+}
+
+/* aqui fiz o zero ocupar duas colunas (estilo iPhone) */
+.btn--zero {
+  grid-column: span 2;
+}
+
+/* aqui deixei um rodapé discreto */
+.footer {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+}
